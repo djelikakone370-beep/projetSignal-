@@ -1,0 +1,12 @@
+﻿# Sauvegardes et captures locales
+_sauvegarde_avant_animations/
+captures/
+sauvegarde/
+
+# Vrais temoignages audio (donnees sensibles) - on garde seulement le .htaccess
+temoignages_audio/*
+!temoignages_audio/.htaccess
+
+# Identifiants de la base de donnees (voir db.example.php)
+db.php
+.env

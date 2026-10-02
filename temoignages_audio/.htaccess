@@ -1,0 +1,37 @@
+# =========================================================
+# Signal+ — Sécurisation du dossier des témoignages audio
+# =========================================================
+
+# 1. Empêcher le listing des fichiers (protection de la vie privée)
+Options -Indexes
+
+# 2. Désactiver le moteur PHP pour ce répertoire
+<IfModule mod_php.c>
+    php_flag engine off
+</IfModule>
+<IfModule mod_php7.c>
+    php_flag engine off
+</IfModule>
+<IfModule mod_php8.c>
+    php_flag engine off
+</IfModule>
+
+# 3. Interdire formellement tout type de script exécutable
+<FilesMatch "\.(php|php[0-9]|phtml|pl|py|jsp|asp|sh|cgi|exe|bat)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# 4. Autoriser uniquement les formats audio légitimes
+<FilesMatch "\.(webm|ogg|m4a|mp3)$">
+    <IfModule mod_authz_core.c>
+        Require all granted
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Allow from all
+    </IfModule>
+</FilesMatch>
